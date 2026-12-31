@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pdfwallah-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pdfwallah
+      POSTGRES_PASSWORD: pdfwallah
+      POSTGRES_DB: pdfwallah
+    ports:
+      - "5432:5432"
+    volumes:
+      - pdfwallah_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pdfwallah -d pdfwallah"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: pdfwallah-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - pdfwallah_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pdfwallah_pg:
+  pdfwallah_redis:

@@ -1,0 +1,22 @@
+{
+  "name": "pdf-wallah",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PDF Wallah | Prayagraj — exam store monorepo",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @pdf-wallah/api --filter @pdf-wallah/web dev",
+    "dev:api": "pnpm --filter @pdf-wallah/api start:dev",
+    "dev:web": "pnpm --filter @pdf-wallah/web dev",
+    "build": "pnpm --filter @pdf-wallah/shared build && pnpm --filter @pdf-wallah/api build && pnpm --filter @pdf-wallah/web build",
+    "lint": "pnpm --filter @pdf-wallah/api lint && pnpm --filter @pdf-wallah/web lint",
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm --filter @pdf-wallah/api prisma:migrate",
+    "db:seed": "pnpm --filter @pdf-wallah/api prisma:seed",
+    "db:setup": "pnpm db:up && pnpm db:migrate && pnpm db:seed"
+  }
+}

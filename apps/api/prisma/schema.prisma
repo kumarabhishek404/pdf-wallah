@@ -1,0 +1,243 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum ProductFormat {
+  PDF
+  PHYSICAL
+}
+
+enum ProductMedium {
+  HINDI
+  ENGLISH
+}
+
+enum ProductKind {
+  NOTES
+  TEST_SERIES
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
+
+enum FulfillmentStatus {
+  PENDING
+  PROCESSING
+  DISPATCHED
+  DELIVERED
+  NOT_REQUIRED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String?
+  phone        String?  @unique
+  email        String?  @unique
+  passwordHash String?
+  role         Role     @default(STUDENT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  cartItems     CartItem[]
+  orders        Order[]
+  entitlements  Entitlement[]
+  refreshTokens RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model OtpChallenge {
+  id        String   @id @default(uuid())
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model Exam {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  name           String
+  code           String   @unique
+  sortOrder      Int      @default(0)
+  visible        Boolean  @default(true)
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  groups   CatalogGroup[]
+  subjects Subject[]
+  products Product[]
+}
+
+model CatalogGroup {
+  id        String  @id @default(uuid())
+  examId    String
+  slug      String
+  name      String
+  sortOrder Int     @default(0)
+  visible   Boolean @default(true)
+  exam      Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subjects  Subject[]
+
+  @@unique([examId, slug])
+  @@index([examId, sortOrder])
+}
+
+model Subject {
+  id        String  @id @default(uuid())
+  examId    String
+  groupId   String?
+  slug      String
+  name      String
+  sortOrder Int     @default(0)
+  visible   Boolean @default(true)
+  exam      Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  group     CatalogGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  products  Product[]
+
+  @@unique([examId, slug])
+  @@index([examId, sortOrder])
+}
+
+model Product {
+  id          String        @id @default(uuid())
+  examId      String
+  subjectId   String
+  kind        ProductKind
+  medium      ProductMedium
+  format      ProductFormat
+  title       String
+  description String
+  chips       String[]
+  productCode String        @unique
+  pricePaise  Int?
+  stock       Int?
+  coverKey    String?
+  demoPdfKey  String?
+  fullPdfKey  String?
+  visible     Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  exam         Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject      Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+  entitlements Entitlement[]
+
+  @@unique([subjectId, kind, medium, format])
+  @@index([examId, format, medium])
+  @@index([title])
+}
+
+model CartItem {
+  id        String  @id @default(uuid())
+  userId    String
+  productId String
+  quantity  Int     @default(1)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id                 String            @id @default(uuid())
+  userId             String
+  status             OrderStatus       @default(PENDING)
+  fulfillment        FulfillmentStatus @default(PENDING)
+  amountPaise        Int
+  deliveryPaise      Int               @default(0)
+  name               String
+  phone              String
+  whatsapp           String
+  examNote           String?
+  addressLine        String?
+  city               String?
+  state              String?
+  pinCode            String?
+  razorpayOrderId    String?           @unique
+  razorpayPaymentId  String?
+  createdAt          DateTime          @default(now())
+  paidAt             DateTime?
+  user               User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items              OrderItem[]
+  entitlements       Entitlement[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id          String        @id @default(uuid())
+  orderId     String
+  productId   String
+  title       String
+  productCode String
+  format      ProductFormat
+  medium      ProductMedium
+  kind        ProductKind
+  quantity    Int
+  unitPaise   Int
+  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+model Entitlement {
+  id            String   @id @default(uuid())
+  userId        String
+  productId     String
+  orderId       String
+  downloadsLeft Int
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId, orderId])
+  @@index([userId])
+}
+
+model SiteSetting {
+  key   String @id
+  value String
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

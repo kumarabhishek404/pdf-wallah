@@ -1,0 +1,31 @@
+PDF Wallah | Prayagraj — Developer Note
+Domain: pdfwallah.com (owner ke apne Hostinger account me rahega, transfer nahi hoga)
+
+Is package me 2 file hain:
+1. pdf-wallah-website.html — website ka design code (browser me kholkar design dekho)
+2. pdf-wallah-website-company-plan.pdf — poora plan, checklist style me
+
+Website aisi banani hai:
+- Header: chhota logo side me, "PDF Wallah | Prayagraj", navy/orange brand, Hinglish mix, mobile-first (Instagram bio se student aayega)
+- Upar animation: PDF Wallah campus/office, bada gate, student ki bheed book/phone se padhti hui, udte PDF page, chaaro taraf Telegram/YouTube/Instagram/Facebook/WhatsApp/Notes/Test Series/Physical Book ka ecosystem
+- Exam tab: UPPCS, Assistant Professor, UP TGT, UP PGT, NVS, KVS, DSSSB, BPSC TRE, TET, Super TET, CTET, SSC, UPSI Daroga, UP Constable, Group D, Railway NTPC, SSSC
+- Har exam ke andar 4 tab is order me: 1) Hindi Version PDF, 2) English Version PDF, 3) Physical Book Order Hindi Version, 4) Physical Book Order English Medium
+- Har version me us exam ke subject tab, har subject me Notes card + Test Series card, dono par cover page
+- Kahin bhi "Coming Soon / Jald Aa Raha Hai" nahi likhna hai
+- Har card: cover, title, exam, subject, medium bada, PDF/PHYSICAL label, product code, Demo Dekho | Buy Karo side-by-side, Buy ke paas price
+- PDF section me banner: "Ye PDF hai, ghar par book nahi aayegi"
+- Physical section me banner: "Ye chhapi hui book hai, PDF nahi milegi"
+- Cloud storage + owner admin panel: owner PIN/login se cover photo, price, demo PDF, poori PDF upload kare, naya exam/subject tab jode, order list dekhe
+- Buy par order form: naam, WhatsApp number, exam, subject, medium, PDF/Physical; physical book me poora address + PIN + quantity. Order admin panel me dikhe
+- Online payment UPI/card/netbanking owner ke naam par (Razorpay jaisa gateway, KYC owner karega), payment ke baad PDF turant download
+- AI help chat: student basic sawal poochhe (demo, PDF kaise milegi, book order, medium, price), jawab asli data se, nakli price/free PDF ka wada nahi
+- Links: Telegram t.me/PDF_Wallah_Notess, t.me/UPTGT_PGT_2026, YouTube @pdf_wallah_notes, Facebook PDFWALLAHh, WhatsApp channel, Instagram @PDF_Wallah_, WhatsApp 8299591649
+- Google setup: SSL, Search Console, sitemap, exam-wise page title. Ranking ki guarantee nahi
+- Android app baad me, wahi store/order/login, Play Store account owner ke naam par
+
+Safety niyam:
+- Domain, hosting, payment, Play Store account owner ke naam/email par
+- Owner ka main password nahi lena hai, kaam ke liye alag access milega
+- Total kharcha, time, storage (GB), maintenance saal ka — sab likhit me pehle
+- Payment hisson me: advance, design approval, live, testing ke baad
+- Source code + backup handover kaam poora hone par
