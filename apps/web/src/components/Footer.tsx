@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { BRAND, SOCIAL, waLink } from '@pdf-wallah/shared';
 
 export function Footer() {
@@ -18,8 +19,8 @@ export function Footer() {
           <ul className="foot-links">
             <li><a href={waLink('Namaste, mujhe PDF Wallah ki jaankari chahiye.')} target="_blank" rel="noopener">WhatsApp Team: {BRAND.whatsapp}</a></li>
             <li><a href={SOCIAL.whatsappChannel} target="_blank" rel="noopener">WhatsApp Channel: शिक्षक अपडेट्स 🔔</a></li>
-            <li><a href="/#catalog">Exam Tabs — Notes &amp; Test Series</a></li>
-            <li><a href="/#order">Order Kaise Karein</a></li>
+            <li><Link href="/#catalog">Exam Tabs — Notes &amp; Test Series</Link></li>
+            <li><Link href="/#order">Order Kaise Karein</Link></li>
           </ul>
         </div>
         <div>
